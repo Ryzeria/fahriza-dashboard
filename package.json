@@ -10,11 +10,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test \"src/**/*.test.ts\"",
     "check": "npm run lint && npm run typecheck && npm run test",
-    "vercel-build": "npm run check && next build"
+    "vercel-build": "npm run check && next build",
+    "verify:local": "node scripts/verify-local.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
