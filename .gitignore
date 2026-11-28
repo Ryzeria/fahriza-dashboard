@@ -30,3 +30,4 @@ yarn-error.log*
 
 # hasil verifikasi lokal
 /.verify
+/.repo-transfer*.tgz
