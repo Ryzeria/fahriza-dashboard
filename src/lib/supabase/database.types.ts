@@ -714,8 +714,10 @@ export type Database = {
           apc_amount: number | null
           apc_currency: string | null
           apc_required: boolean | null
+          areas: string | null
           categories: string | null
           citescore: number | null
+          country: string | null
           created_at: string
           data_source: string
           eissn: string | null
@@ -725,15 +727,21 @@ export type Database = {
           in_doaj: boolean | null
           issn: string | null
           last_checked_at: string | null
+          oa_diamond: boolean | null
           open_access: boolean | null
           publisher: string | null
+          region: string | null
           scopus_coverage: string | null
           scopus_indexed: boolean | null
           scopus_source_id: string | null
           scopus_status: string | null
+          sjr_coverage: string | null
           sjr_quartile: string | null
+          sjr_rank: number | null
           sjr_score: number | null
+          sjr_source_id: string | null
           sjr_year: number | null
+          source_type: string | null
           subject_areas: string[] | null
           title: string
           updated_at: string
@@ -744,8 +752,10 @@ export type Database = {
           apc_amount?: number | null
           apc_currency?: string | null
           apc_required?: boolean | null
+          areas?: string | null
           categories?: string | null
           citescore?: number | null
+          country?: string | null
           created_at?: string
           data_source?: string
           eissn?: string | null
@@ -755,15 +765,21 @@ export type Database = {
           in_doaj?: boolean | null
           issn?: string | null
           last_checked_at?: string | null
+          oa_diamond?: boolean | null
           open_access?: boolean | null
           publisher?: string | null
+          region?: string | null
           scopus_coverage?: string | null
           scopus_indexed?: boolean | null
           scopus_source_id?: string | null
           scopus_status?: string | null
+          sjr_coverage?: string | null
           sjr_quartile?: string | null
+          sjr_rank?: number | null
           sjr_score?: number | null
+          sjr_source_id?: string | null
           sjr_year?: number | null
+          source_type?: string | null
           subject_areas?: string[] | null
           title: string
           updated_at?: string
@@ -773,8 +789,10 @@ export type Database = {
           apc_amount?: number | null
           apc_currency?: string | null
           apc_required?: boolean | null
+          areas?: string | null
           categories?: string | null
           citescore?: number | null
+          country?: string | null
           created_at?: string
           data_source?: string
           eissn?: string | null
@@ -784,15 +802,21 @@ export type Database = {
           in_doaj?: boolean | null
           issn?: string | null
           last_checked_at?: string | null
+          oa_diamond?: boolean | null
           open_access?: boolean | null
           publisher?: string | null
+          region?: string | null
           scopus_coverage?: string | null
           scopus_indexed?: boolean | null
           scopus_source_id?: string | null
           scopus_status?: string | null
+          sjr_coverage?: string | null
           sjr_quartile?: string | null
+          sjr_rank?: number | null
           sjr_score?: number | null
+          sjr_source_id?: string | null
           sjr_year?: number | null
+          source_type?: string | null
           subject_areas?: string[] | null
           title?: string
           updated_at?: string

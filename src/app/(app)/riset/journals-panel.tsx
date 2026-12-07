@@ -16,7 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { createClient } from "@/lib/supabase/client";
 import { formatDateTime, formatNumber } from "@/lib/format";
 import { parseCsv, rowsToObjects } from "@/lib/research/csv";
-import { detectImportKind, mapScopusRow, mapSjrRow, type JournalRecord } from "@/lib/research/import";
+import { dedupeByIssn, detectImportKind, detectSjrYear, mapScopusRow, mapSjrRow, type JournalRecord } from "@/lib/research/import";
 import type { NonScopusPolicy } from "@/lib/research/papers";
 import {
   afterImport,
@@ -220,11 +220,11 @@ export function JournalsPanel({
     if (kind === "unknown") {
       return void toast.error("Format tidak dikenali. Gunakan CSV dari SCImago (SJR) atau Scopus Source List.");
     }
-    const year = Number(sjrYear) || null;
+    const year = detectSjrYear(rows[0] ?? []) ?? (Number(sjrYear) || null);
     const mapped = objects
       .map((o) => (kind === "sjr" ? mapSjrRow(o, year) : mapScopusRow(o)))
       .filter((r): r is JournalRecord => r !== null);
-    const unique = [...new Map(mapped.map((r) => [r.issn, r])).values()];
+    const unique = dedupeByIssn(mapped);
     if (!unique.length) return void toast.error("Tidak ada baris dengan judul dan ISSN yang valid");
     const label = kind === "sjr" ? `SJR ${year ?? ""}`.trim() : "Scopus Source List";
     const ok = await confirm({
@@ -362,7 +362,14 @@ export function JournalsPanel({
                       <tr key={j.id} className="border-b last:border-0">
                         <td className="max-w-[280px] px-3 py-2">
                           <p className="truncate font-medium">{j.title}</p>
-                          <p className="truncate text-xs text-muted-foreground">{j.publisher ?? "-"}</p>
+                          <p className="truncate text-xs text-muted-foreground">
+                            {[j.publisher, j.country, j.source_type && j.source_type !== "journal" ? j.source_type : null].filter(Boolean).join(" · ") || "-"}
+                          </p>
+                          {j.categories && (
+                            <p className="truncate text-[11px] text-muted-foreground" title={j.categories}>
+                              {j.categories}
+                            </p>
+                          )}
                         </td>
                         <td className="px-3 py-2 font-mono text-xs whitespace-nowrap">
                           {j.issn ?? "-"}
@@ -435,7 +442,7 @@ export function JournalsPanel({
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
               <div className="flex flex-col gap-2">
-                <Label htmlFor="sjr-year">Tahun data SJR</Label>
+                <Label htmlFor="sjr-year">Tahun data SJR (bila tidak terbaca dari header)</Label>
                 <Input id="sjr-year" type="number" min={1999} max={2100} value={sjrYear} onChange={(e) => setSjrYear(e.target.value)} />
               </div>
               <input

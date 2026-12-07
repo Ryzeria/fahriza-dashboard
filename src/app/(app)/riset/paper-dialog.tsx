@@ -152,7 +152,7 @@ export function PaperDialog({
     setBusy(null);
     if (!res.ok) return void toast.error(res.error);
     const { journal, notices: n, fromLocal } = res.data!;
-    setNotices(fromLocal ? [{ source: "Database lokal", message: "Data diambil dari database jurnal lokal tanpa memakai kuota API.", tone: "info" }] : n);
+    setNotices(fromLocal ? [{ source: "Database lokal", message: "Data diambil dari database jurnal lokal (SJR) tanpa memakai kuota API. Pakai Cek ulang ke API bila butuh status Scopus terbaru, DOAJ, dan APC.", tone: "info" }] : n);
     if (journal) {
       applyJournal(journal);
       if (journal.scopus_indexed === false) toast.warning("Jurnal ini tidak terindeks Scopus");

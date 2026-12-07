@@ -252,8 +252,6 @@ export type JournalLookup = {
   fromLocal: boolean;
 };
 
-const RECHECK_MS = 30 * 24 * 3600_000;
-
 /**
  * Mengisi data jurnal dari ISSN. Urutan: database lokal (hasil impor CSV atau cek sebelumnya),
  * lalu Elsevier Serial Title, OpenAlex, dan DOAJ. Crossref hanya dipakai bila OpenAlex kosong.
@@ -270,9 +268,9 @@ export async function lookupJournal(rawIssn: string, force = false): Promise<Act
     .limit(1)
     .maybeSingle();
 
-  const fresh =
-    local?.last_checked_at && Date.now() - new Date(local.last_checked_at).getTime() < RECHECK_MS && local.scopus_indexed !== null;
-  if (local && fresh && !force) return { ok: true, data: { journal: local, notices: [], fromLocal: true } };
+  // Data lokal (impor SJR atau cek sebelumnya) menjadi sumber utama: tanpa kuota API.
+  // API hanya dipanggil bila jurnal belum ada di database, atau saat pengguna meminta cek ulang.
+  if (local && !force) return { ok: true, data: { journal: local, notices: [], fromLocal: true } };
 
   const notices: LookupNotice[] = [];
   const [scopus, openalex, doaj] = await Promise.all([

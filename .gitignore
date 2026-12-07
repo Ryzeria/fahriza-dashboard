@@ -31,3 +31,6 @@ yarn-error.log*
 # hasil verifikasi lokal
 /.verify
 /.repo-transfer*.tgz
+
+# Data mentah (misalnya CSV SJR) tidak ikut di-commit
+/data/*.csv

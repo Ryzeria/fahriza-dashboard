@@ -17,7 +17,7 @@ writeFileSync(
 );
 console.log("Menunggu permintaan verifikasi di .verify/request.json ...");
 
-const ALLOWED = new Set(["install", "lint", "typecheck", "test", "build"]);
+const ALLOWED = new Set(["install", "lint", "typecheck", "test", "build", "import-sjr"]);
 
 function tick() {
   if (!existsSync(request)) return;

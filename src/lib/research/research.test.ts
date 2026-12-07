@@ -2,7 +2,15 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { extractIssns, isValidIssn, looksLikeIssn, normalizeDoi, normalizeIssn } from "./issn";
 import { parseCsv, rowsToObjects, toCsv } from "./csv";
-import { detectImportKind, mapScopusRow, mapSjrRow } from "./import";
+import {
+  coverageEndYear,
+  dedupeByIssn,
+  detectImportKind,
+  detectSjrYear,
+  mapScopusRow,
+  mapSjrRow,
+  parseCategories,
+} from "./import";
 import {
   authorsToText,
   filterPapers,
@@ -135,4 +143,33 @@ test("Path naskah aman untuk Storage", () => {
     "u1/p1/1700000000000-Draft-Final-v2.docx",
   );
   assert.equal(manuscriptPath("u1", "p1", "...", 1), "u1/p1/1-naskah");
+});
+
+test("Baris asli SCImago 2025: titik koma, desimal koma, dua ISSN, kolom Publisher ganda", () => {
+  const text =
+    "﻿Rank;Sourceid;Title;Type;Issn;Publisher;Open Access;Open Access Diamond;SJR;SJR Best Quartile;H index;Total Docs. (2025);Total Docs. (3years);Total Refs.;Total Citations (3years);Citable Docs. (3years);Citations / Doc. (2years);Ref. / Doc.;%Female;Overton;Country;Region;Publisher;Coverage;Categories;Areas\n" +
+    '1;28773;"Ca-A Cancer Journal for Clinicians";journal;"15424863, 00079235";"John Wiley and Sons Inc";No;No;104,065;Q1;236;48;127;4331;29333;76;285,55;90,23;46,34;2;United States;Northern America;"John Wiley and Sons Inc";"1950-2026";"Hematology (Q1); Oncology (Q1)";"Medicine"\n' +
+    '9;1;"Tanpa ISSN";journal;"-";"X";Yes;Yes;1,0;-;1;1;1;1;1;1;1;1;1;1;Indonesia;Asiatic Region;"X";"2020-2021";"A";"B"\n';
+  const rows = parseCsv(text);
+  assert.equal(detectImportKind(rows[0]), "sjr");
+  assert.equal(detectSjrYear(rows[0]), 2025);
+  const objs = rowsToObjects(rows);
+  const rec = mapSjrRow(objs[0], 2025);
+  assert.equal(rec?.issn, "1542-4863");
+  assert.equal(rec?.eissn, "0007-9235");
+  assert.equal(rec?.sjr_score, 104.065);
+  assert.equal(rec?.h_index, 236);
+  assert.equal(rec?.open_access, false);
+  assert.equal(rec?.publisher, "John Wiley and Sons Inc");
+  assert.equal(rec?.country, "United States");
+  assert.equal(rec?.scopus_indexed, true);
+  assert.equal(rec?.sjr_coverage, "1950-2026");
+  assert.deepEqual(parseCategories(rec?.categories), [
+    { name: "Hematology", quartile: "Q1" },
+    { name: "Oncology", quartile: "Q1" },
+  ]);
+  assert.equal(mapSjrRow(objs[1], 2025), null);
+  assert.equal(coverageEndYear("1999-2003, 2005-2024"), 2024);
+  const a = mapSjrRow(objs[0], 2025)!;
+  assert.equal(dedupeByIssn([a, { ...a, sjr_score: 1 }]).length, 1);
 });

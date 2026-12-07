@@ -5,7 +5,7 @@
  * Pemakaian: npm run verify:local   (atau: node scripts/verify-local.mjs lint typecheck)
  */
 import { spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ALL_STEPS = {
@@ -14,12 +14,29 @@ const ALL_STEPS = {
   typecheck: "npx tsc --noEmit",
   test: "npm test",
   build: "npx next build",
+  "import-sjr": "npx tsx scripts/import-sjr.ts data/scimagojr_2025.csv",
 };
 
-const requested = process.argv.slice(2);
-const steps = requested.length ? requested : Object.keys(ALL_STEPS);
+/**
+ * Tugas sekali jalan yang diminta lewat file .verify/oneoff.json, misalnya {"tasks":["import-sjr"]}.
+ * File dihapus setelah dibaca sehingga tugas tidak terulang. Hanya nama di ONE_OFF yang dijalankan.
+ */
+const ONE_OFF = new Set(["import-sjr"]);
+
 const outDir = join(process.cwd(), ".verify");
 mkdirSync(outDir, { recursive: true });
+const oneOffFile = join(outDir, "oneoff.json");
+let oneOff = [];
+if (existsSync(oneOffFile)) {
+  try {
+    oneOff = (JSON.parse(readFileSync(oneOffFile, "utf8")).tasks ?? []).filter((t) => ONE_OFF.has(t));
+  } catch {
+    oneOff = [];
+  }
+  rmSync(oneOffFile, { force: true });
+}
+const requested = process.argv.slice(2);
+const steps = [...oneOff, ...(requested.length ? requested : ["install", "lint", "typecheck", "test", "build"])];
 
 const summary = { startedAt: new Date().toISOString(), node: process.version, platform: process.platform, steps: [] };
 writeFileSync(join(outDir, "summary.json"), JSON.stringify({ ...summary, running: true }, null, 2));
