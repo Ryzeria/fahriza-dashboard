@@ -1,26 +1,46 @@
 import type { Metadata } from "next";
-import { FlaskConical } from "lucide-react";
-import { ModulePlaceholder } from "@/components/modules/module-placeholder";
+import { createClient, requireUser } from "@/lib/supabase/server";
+import { todayJakarta } from "@/lib/date";
+import { ResearchClient, type ResearchView } from "./research-client";
 
 export const metadata: Metadata = { title: "Research Tracker" };
 
-export default function RisetPage() {
+const VIEWS: ResearchView[] = ["kanban", "tabel", "jurnal"];
+
+export default async function RisetPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string; paper?: string }>;
+}) {
+  const params = await searchParams;
+  const user = await requireUser();
+  const supabase = await createClient();
+
+  const [papers, revisions, goals, profile, journalTotal, sjrCount, scopusCount] = await Promise.all([
+    supabase.from("papers").select("*").order("sort_order").order("created_at"),
+    supabase.from("paper_revisions").select("*").order("round"),
+    supabase.from("goals").select("id, title").in("status", ["active", "paused"]).order("title"),
+    supabase.from("profiles").select("non_scopus_policy").eq("id", user.id).maybeSingle(),
+    supabase.from("journals").select("id", { count: "exact", head: true }),
+    supabase.from("journals").select("id", { count: "exact", head: true }).eq("data_source", "csv_sjr"),
+    supabase.from("journals").select("id", { count: "exact", head: true }).eq("data_source", "csv_scopus"),
+  ]);
+  const firstError = [papers, revisions, goals].find((r) => r.error)?.error;
+  if (firstError) throw new Error(firstError.message);
+
+  const view = VIEWS.includes(params.view as ResearchView) ? (params.view as ResearchView) : "kanban";
+
   return (
-    <ModulePlaceholder
-      icon={FlaskConical}
-      title="Research Tracker"
-      description="Lacak paper dari ide sampai terbit, lengkap dengan data jurnal."
-      stage={4}
-      features={[
-        "11 status dari ide sampai published",
-        "Kanban per status dan tabel berfilter",
-        "Isi otomatis data jurnal dari ISSN (Scopus, SJR, DOAJ, Crossref/OpenAlex)",
-        "Peringatan jelas untuk jurnal non-Scopus",
-        "Impor CSV SJR dan Scopus Source List",
-        "Unggah naskah ke Supabase Storage",
-        "Catatan reviewer dan riwayat revisi",
-        "Jumlah sitasi setelah terbit",
-      ]}
+    <ResearchClient
+      userId={user.id}
+      today={todayJakarta()}
+      papers={papers.data ?? []}
+      revisions={revisions.data ?? []}
+      goals={goals.data ?? []}
+      policy={profile.data?.non_scopus_policy === "block" ? "block" : "warn"}
+      journalCounts={{ total: journalTotal.count ?? 0, sjr: sjrCount.count ?? 0, scopus: scopusCount.count ?? 0 }}
+      initialView={view}
+      initialPaperId={params.paper ?? null}
     />
   );
 }

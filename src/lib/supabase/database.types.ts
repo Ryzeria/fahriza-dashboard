@@ -1277,6 +1277,7 @@ export type Database = {
           goal_weight_kg: number | null
           height_cm: number | null
           id: string
+          non_scopus_policy: string
           pomodoro_break_min: number
           pomodoro_work_min: number
           reminder_hours_before: number
@@ -1303,6 +1304,7 @@ export type Database = {
           goal_weight_kg?: number | null
           height_cm?: number | null
           id: string
+          non_scopus_policy?: string
           pomodoro_break_min?: number
           pomodoro_work_min?: number
           reminder_hours_before?: number
@@ -1328,6 +1330,7 @@ export type Database = {
           goal_weight_kg?: number | null
           height_cm?: number | null
           id?: string
+          non_scopus_policy?: string
           pomodoro_break_min?: number
           pomodoro_work_min?: number
           reminder_hours_before?: number

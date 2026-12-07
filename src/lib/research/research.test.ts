@@ -3,6 +3,17 @@ import assert from "node:assert/strict";
 import { extractIssns, isValidIssn, looksLikeIssn, normalizeDoi, normalizeIssn } from "./issn";
 import { parseCsv, rowsToObjects, toCsv } from "./csv";
 import { detectImportKind, mapScopusRow, mapSjrRow } from "./import";
+import {
+  authorsToText,
+  filterPapers,
+  manuscriptPath,
+  nonScopusGate,
+  paperStats,
+  parseAuthors,
+  shortAuthors,
+  sortPapers,
+  toAuthors,
+} from "./papers";
 
 test("Normalisasi dan validasi ISSN", () => {
   assert.equal(normalizeIssn("03787753"), "0378-7753");
@@ -76,4 +87,52 @@ test("Pemetaan baris Scopus Source List", () => {
   assert.equal(rec?.scopus_status, "active");
   const inactive = mapScopusRow({ "Source Title": "Lama", "Print-ISSN": "03785955", "Active or Inactive": "Inactive" });
   assert.equal(inactive?.scopus_indexed, false);
+});
+
+test("Penulis dari teks: satu per baris, tanda * untuk corresponding", () => {
+  const list = parseAuthors("Achmad Fahriza*\nDanar Guruh Pratomo; \n  ");
+  assert.deepEqual(list, [{ name: "Achmad Fahriza", corresponding: true }, { name: "Danar Guruh Pratomo" }]);
+  assert.equal(authorsToText(list), "Achmad Fahriza*\nDanar Guruh Pratomo");
+  assert.equal(shortAuthors([{ name: "A" }, { name: "B" }, { name: "C" }]), "A, B, dkk.");
+  assert.deepEqual(toAuthors(["X", { name: "Y" }, 3, null]), [{ name: "X" }, { name: "Y" }]);
+});
+
+test("Gerbang jurnal non-Scopus mengikuti kebijakan", () => {
+  assert.deepEqual(nonScopusGate(true, "block", false), { allowed: true });
+  assert.deepEqual(nonScopusGate(null, "block", false), { allowed: true });
+  assert.deepEqual(nonScopusGate(false, "warn", false), { allowed: false, reason: "needs_confirmation" });
+  assert.deepEqual(nonScopusGate(false, "warn", true), { allowed: true });
+  assert.deepEqual(nonScopusGate(false, "block", true), { allowed: false, reason: "blocked" });
+});
+
+test("Filter, urutan, dan statistik paper", () => {
+  const base = { journal_name: null, field: null, target_date: null, authors: [], doi: null, open_access: null };
+  const papers = [
+    { ...base, id: "1", title: "Heave correction", status: "under_review", quartile: "Q2", scopus_indexed: true, target_date: "2027-01-10" },
+    { ...base, id: "2", title: "Seamount habitat", status: "published", quartile: "Q1", scopus_indexed: true, open_access: true },
+    { ...base, id: "3", title: "Tsunami game", status: "writing", quartile: null, scopus_indexed: false, target_date: "2026-12-20" },
+    { ...base, id: "4", title: "Rejected one", status: "rejected", quartile: "Q3", scopus_indexed: null },
+  ];
+  assert.deepEqual(filterPapers(papers, { q: "seamount" }).map((p) => p.id), ["2"]);
+  assert.deepEqual(filterPapers(papers, { status: "active" }).map((p) => p.id), ["1", "3"]);
+  assert.deepEqual(filterPapers(papers, { quartile: "none" }).map((p) => p.id), ["3"]);
+  assert.deepEqual(filterPapers(papers, { scopus: "not_indexed" }).map((p) => p.id), ["3"]);
+  assert.deepEqual(filterPapers(papers, { oa: "yes" }).map((p) => p.id), ["2"]);
+  assert.deepEqual(sortPapers(papers, "target_date", "asc").map((p) => p.id), ["3", "1", "2", "4"]);
+  assert.deepEqual(sortPapers(papers, "status", "asc").map((p) => p.id), ["3", "1", "4", "2"]);
+  const s = paperStats(papers);
+  assert.equal(s.total, 4);
+  assert.equal(s.inProgress, 2);
+  assert.equal(s.underReview, 1);
+  assert.equal(s.acceptanceRate, 0.5);
+  assert.equal(s.nonScopus, 1);
+  assert.equal(s.q1q2, 2);
+});
+
+test("Path naskah aman untuk Storage", () => {
+  assert.equal(
+    manuscriptPath("u1", "p1", "Draft Final (v2).DOCX", 1700000000000),
+    "u1/p1/1700000000000-Draft-Final-v2.docx",
+  );
+  assert.equal(manuscriptPath("u1", "p1", "...", 1), "u1/p1/1-naskah");
 });
