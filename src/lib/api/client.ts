@@ -104,6 +104,8 @@ type CallOptions<T> = {
   cost?: number;
   /** Lewati cache segar (tombol segarkan). Cache tetap dipakai bila kuota habis. */
   force?: boolean;
+  /** Hanya baca cache (segar atau lama) tanpa memanggil penyedia. */
+  cacheOnly?: boolean;
   fetcher: (key: string | null) => Promise<FetchResult<T>>;
 };
 
@@ -136,6 +138,12 @@ export async function cachedCall<T>(opts: CallOptions<T>): Promise<ApiOutcome<T>
           notice: `${notice} Menampilkan data terakhir (${formatDateTime(cached.fetched_at)}).`,
         }
       : { ok: false, service, error: notice, quota: true };
+
+  if (opts.cacheOnly) {
+    return cached
+      ? { ok: true, data: (cached.payload as { v: T }).v, service, fetchedAt: cached.fetched_at, source: new Date(cached.expires_at).getTime() > Date.now() ? "cache" : "stale" }
+      : { ok: false, service, error: "Belum ada data di cache", quota: false };
+  }
 
   if (config.envKey && !config.keyOptional && !key) {
     return cached ? stale(`${config.envKey} belum diisi.`) : { ok: false, service, error: `${config.envKey} belum diisi di pengaturan Vercel.`, quota: false };

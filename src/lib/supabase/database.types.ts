@@ -1025,6 +1025,7 @@ export type Database = {
           base_currency: string
           created_at: string
           id: string
+          market: string
           name: string
           starting_cash: number
           updated_at: string
@@ -1035,6 +1036,7 @@ export type Database = {
           base_currency?: string
           created_at?: string
           id?: string
+          market?: string
           name: string
           starting_cash: number
           updated_at?: string
@@ -1044,6 +1046,7 @@ export type Database = {
           base_currency?: string
           created_at?: string
           id?: string
+          market?: string
           name?: string
           starting_cash?: number
           updated_at?: string
@@ -1283,6 +1286,54 @@ export type Database = {
             columns: ["journal_id"]
             isOneToOne: false
             referencedRelation: "journals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      price_bars: {
+        Row: {
+          bar_date: string
+          close: number
+          created_at: string
+          high: number
+          low: number
+          open: number
+          source: string
+          user_id: string
+          volume: number | null
+          watchlist_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          bar_date: string
+          close: number
+          created_at?: string
+          high: number
+          low: number
+          open: number
+          source?: string
+          user_id?: string
+          volume?: number | null
+          watchlist_id: string
+        }
+        Update: {
+          bar_date?: string
+          close?: number
+          created_at?: string
+          high?: number
+          low?: number
+          open?: number
+          source?: string
+          user_id?: string
+          volume?: number | null
+          watchlist_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "price_bars_watchlist_id_fkey"
+            columns: ["watchlist_id"]
+            isOneToOne: false
+            referencedRelation: "watchlist"
             referencedColumns: ["id"]
           },
         ]
@@ -1808,12 +1859,15 @@ export type Database = {
       }
       watchlist: {
         Row: {
+          alt_symbol: string | null
           asset_type: string
           created_at: string
           currency: string
           exchange: string | null
           id: string
+          market: string
           name: string | null
+          notes: string | null
           provider: string
           provider_symbol: string
           sort_order: number
@@ -1823,12 +1877,15 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          alt_symbol?: string | null
           asset_type: string
           created_at?: string
           currency?: string
           exchange?: string | null
           id?: string
+          market?: string
           name?: string | null
+          notes?: string | null
           provider: string
           provider_symbol: string
           sort_order?: number
@@ -1837,12 +1894,15 @@ export type Database = {
           user_id?: string
         }
         Update: {
+          alt_symbol?: string | null
           asset_type?: string
           created_at?: string
           currency?: string
           exchange?: string | null
           id?: string
+          market?: string
           name?: string | null
+          notes?: string | null
           provider?: string
           provider_symbol?: string
           sort_order?: number

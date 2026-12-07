@@ -19,7 +19,8 @@ export type ServiceId =
   | "crossref"
   | "openalex"
   | "doaj"
-  | "binance";
+  | "binance"
+  | "yahoo";
 
 export type QuotaUnit = "permintaan" | "kredit" | "bobot" | "mikro-USD";
 
@@ -170,6 +171,18 @@ export const SERVICES: Record<ServiceId, ServiceConfig> = {
     limits: [{ window: "minute", limit: 3000 }],
     docsUrl: "https://www.binance.com/en/support/articles/360004492232",
   },
+  yahoo: {
+    id: "yahoo",
+    name: "Yahoo Finance chart (tidak resmi)",
+    envKey: null,
+    unit: "permintaan",
+    official: "Endpoint tidak resmi tanpa batas yang dipublikasikan; aplikasi membatasi 20 per menit dan 500 per hari",
+    limits: [
+      { window: "minute", limit: 20 },
+      { window: "day", limit: 500 },
+    ],
+    docsUrl: "https://finance.yahoo.com/",
+  },
 };
 
 export const SERVICE_ORDER: ServiceId[] = [
@@ -180,6 +193,7 @@ export const SERVICE_ORDER: ServiceId[] = [
   "usda",
   "off_search",
   "off_product",
+  "yahoo",
   "coingecko",
   "binance",
   "twelvedata",
@@ -256,6 +270,8 @@ export const TTL = {
   doi: 30 * 24 * 3600_000,
   price: 5 * 60_000,
   intraday: 15 * 60_000,
+  /** Chart Yahoo (IDX): cache agresif 6 jam, data lama tetap ditampilkan bila gagal. */
+  idxChart: 6 * 3600_000,
 } as const;
 
 /** TTL untuk candle harian: berlaku sampai awal hari UTC berikutnya. */
