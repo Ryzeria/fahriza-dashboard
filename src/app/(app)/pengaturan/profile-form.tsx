@@ -250,7 +250,10 @@ export function ProfileForm({ values }: { values: ProfileFormValues }) {
       <Card>
         <CardHeader>
           <CardTitle>Pengingat</CardTitle>
-          <CardDescription>Pengingat tenggat lewat email dan notifikasi.</CardDescription>
+          <CardDescription>
+            Pengingat tenggat tampil sebagai notifikasi di dalam aplikasi. Pengiriman email disiapkan untuk ditambahkan
+            nanti.
+          </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
           <label className="flex items-center gap-3 text-sm">
@@ -260,7 +263,7 @@ export function ProfileForm({ values }: { values: ProfileFormValues }) {
               defaultChecked={values.email_reminders}
               className="size-4 rounded border-input accent-[var(--primary)]"
             />
-            Kirim pengingat tenggat lewat email
+            Kirim juga lewat email (aktif setelah layanan email dipasang)
           </label>
           <Field label="Ingatkan sebelum tenggat (jam)" htmlFor="reminder_hours_before">
             <Input

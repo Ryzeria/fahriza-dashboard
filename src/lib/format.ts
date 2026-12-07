@@ -21,3 +21,18 @@ export function formatPercent(value: number | null | undefined, fractionDigits =
     maximumFractionDigits: fractionDigits,
   }).format(value);
 }
+
+/** Tanggal dan jam dalam WIB, misalnya "7 Des 2026 14.05". */
+export function formatDateTime(value: string | Date | null | undefined): string {
+  if (!value) return "-";
+  const date = typeof value === "string" ? new Date(value) : value;
+  if (Number.isNaN(date.getTime())) return "-";
+  return new Intl.DateTimeFormat(APP_LOCALE, {
+    timeZone: "Asia/Jakarta",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}

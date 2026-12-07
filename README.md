@@ -107,7 +107,8 @@ Semua kunci disimpan di `.env.local` (lokal) dan di pengaturan Vercel. File `.en
 | `ALPHA_VANTAGE_API_KEY` | Opsional | Cadangan data saham |
 | `FINNHUB_API_KEY` | Opsional | Kuotasi saham |
 | `COINGECKO_DEMO_API_KEY` | Opsional | Harga crypto dengan batas lebih longgar |
-| `RESEND_API_KEY`, `REMINDER_EMAIL_FROM` | Opsional | Email pengingat |
+| `OPENALEX_API_KEY` | Opsional | Menaikkan anggaran harian OpenAlex dari US$0,01 ke US$1 (gratis) |
+| `RESEND_API_KEY`, `REMINDER_EMAIL_FROM` | Ditunda | Email pengingat. Belum dipakai; pengingat saat ini berupa notifikasi di aplikasi |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | Opsional | Notifikasi push PWA |
 
 Membuat `CRON_SECRET` acak: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
@@ -122,8 +123,39 @@ Membuat `CRON_SECRET` acak: `node -e "console.log(require('crypto').randomBytes(
 | **Alpha Vantage** | Isi formulir di [alphavantage.co/support/#api-key](https://www.alphavantage.co/support/#api-key). |
 | **Finnhub** | Daftar di [finnhub.io/register](https://finnhub.io/register), kunci tampil di dashboard. |
 | **CoinGecko Demo** | Daftar di [coingecko.com/en/api/pricing](https://www.coingecko.com/en/api/pricing), pilih **Demo (free)**, buat kunci di **Developer Dashboard**. |
-| **Resend** | Daftar di [resend.com](https://resend.com/signup), buat kunci di **API Keys**. Tanpa domain sendiri, email hanya bisa dikirim ke alamat akun Resend. |
-| Tanpa kunci | Open Food Facts, SCImago (lewat impor CSV), DOAJ, Crossref, OpenAlex, dan data candlestick publik Binance. |
+| **OpenAlex** (opsional) | Buat akun di [openalex.org](https://openalex.org/), salin kunci dari **Settings > API**. |
+| Tanpa kunci | Open Food Facts, SCImago (lewat impor CSV), DOAJ, Crossref, OpenAlex (anggaran kecil), dan data candlestick publik Binance. |
+
+## Batas paket gratis dan cara aplikasi menghematnya
+
+Batas di bawah ini diambil dari dokumentasi resmi tiap penyedia pada 7 Desember 2026. Aplikasi menegakkan batas yang sedikit lebih rendah (kolom terakhir) supaya selalu tersisa ruang aman. Penyedia bisa mengubah batasnya sewaktu-waktu, jadi cek ulang tautan sumber bila ada perubahan.
+
+| Layanan | Per menit | Per hari | Per minggu/bulan | Batas yang ditegakkan aplikasi | Sumber |
+| --- | --- | --- | --- | --- | --- |
+| Elsevier Scopus (Serial Title) | 6 per detik | - | 20.000 per 7 hari | 300/menit, 19.000/minggu | [dev.elsevier.com](https://dev.elsevier.com/api_key_settings.html) |
+| USDA FoodData Central | 1.000 per jam per IP | - | - | 900/jam | [fdc.nal.usda.gov](https://fdc.nal.usda.gov/api-guide) |
+| Twelve Data (Basic) | 8 kredit | 800 kredit (reset 00.00 UTC) | - | 8/menit, 780/hari | [twelvedata.com](https://twelvedata.com/pricing) |
+| Alpha Vantage | tidak disebut | 25 permintaan | - | 5/menit, 24/hari | [alphavantage.co](https://www.alphavantage.co/support/) |
+| Finnhub | 60 permintaan | - | - | 55/menit | [finnhub.io](https://finnhub.io/pricing) |
+| CoinGecko Demo | sekitar 30 permintaan | - | 10.000 kredit per bulan | 25/menit, 9.500/bulan | [coingecko.com](https://www.coingecko.com/en/api/pricing) |
+| Open Food Facts | 100 baca produk, 10 pencarian (per IP) | - | - | 90 produk/menit, 9 pencarian/menit | [openfoodfacts.github.io](https://openfoodfacts.github.io/openfoodfacts-server/api/) |
+| Crossref (polite pool, dengan `mailto`) | 10/detik untuk satu DOI, 3/detik untuk daftar | tanpa kuota | - | 120/menit | [crossref.org](https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/) |
+| OpenAlex | 100 per detik | anggaran US$0,01 tanpa key, US$1 dengan key gratis | - | 9.000 mikro-USD/hari tanpa key (sekitar 90 pencarian jurnal) | [developers.openalex.org](https://developers.openalex.org/api-reference/authentication) |
+| DOAJ | 2 per detik (burst 5) | - | - | 60/menit | [doaj.org](https://doaj.org/api/docs) |
+| Binance data publik | 6.000 bobot per IP (klines berbobot 2) | - | - | 3.000 bobot/menit | [binance.com](https://www.binance.com/en/support/articles/360004492232) |
+
+Catatan biaya OpenAlex: mengambil satu record (misalnya sitasi sebuah DOI) gratis, filter/daftar US$0,10 per 1.000 panggilan, dan pencarian teks US$1 per 1.000. Karena itu pencarian jurnal memakai filter `display_name.search`, bukan parameter `search`. Dokumentasi OpenAlex sendiri menyebut dua angka berbeda untuk anggaran tanpa key (US$0,01 dan US$0,10), sehingga aplikasi memakai angka yang lebih kecil. Finnhub paket gratis tidak menyediakan candle saham, dan CoinGecko hanya menghitung permintaan yang berhasil (HTTP 200) ke kuota bulanan.
+
+Cara aplikasi menghemat kuota:
+
+1. **Satu lapisan klien di server** (`src/lib/api/client.ts`). Semua panggilan ke penyedia lewat fungsi `cachedCall`, yang membaca API key dari environment variable server dan tidak pernah mengirimnya ke browser.
+2. **Penghitung kuota di database.** Tabel `api_usage` mencatat pemakaian per layanan untuk jendela menit, jam, hari, minggu, dan bulan (UTC). Fungsi `api_try_consume` mengecek semua batas sekaligus sebelum panggilan dikirim. Header `X-RateLimit-*` dari penyedia (misalnya Elsevier dan USDA) disimpan di `api_quota_status`, dan balasan HTTP 429 membuat layanan dijeda sampai waktu reset.
+3. **Cache di Supabase** (`api_cache`) dengan umur sesuai jenis data: metadata jurnal 14 hari, status Scopus dan data makanan 30 hari, sitasi 7 hari, harga crypto dan saham 5 menit, data intraday 15 menit, dan candle harian sampai pergantian hari UTC.
+4. **Permintaan gabungan** bila didukung, misalnya beberapa koin dalam satu panggilan CoinGecko `simple/price`.
+5. **Penyedia termurah lebih dulu, lalu cadangan.** Contoh: sitasi diambil dari OpenAlex (gratis per record) lalu Crossref; harga crypto dari CoinGecko lalu Binance; saham dari Twelve Data lalu Finnhub dan Alpha Vantage. Penyedia yang kuotanya di atas 85% dilewati.
+6. **Tidak ada panggilan di latar belakang.** Data hanya diambil saat halaman dibuka atau tombol segarkan ditekan. Pencarian jurnal dan makanan memakai debounce dan memeriksa data lokal serta cache lebih dulu.
+7. **Kuota habis bukan galat.** Bila kuota habis atau penyedia menolak, aplikasi menampilkan data cache terakhir beserta waktu pembaruannya dan pesan yang jelas.
+8. **Panel kuota** di halaman Pengaturan menampilkan sisa kuota setiap API. Cron harian menghapus penghitung yang lebih tua dari 62 hari dan cache yang kedaluwarsa lebih dari 30 hari.
 
 ## Keamanan
 

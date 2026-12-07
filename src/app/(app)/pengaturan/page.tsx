@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { createClient, requireUser } from "@/lib/supabase/server";
 import { ProfileForm } from "./profile-form";
+import { QuotaPanel } from "./quota-panel";
 
 export const metadata: Metadata = { title: "Pengaturan" };
 
@@ -52,7 +53,12 @@ const INTEGRATIONS: { env: string; name: string; purpose: string; url: string }[
     purpose: "Harga crypto",
     url: "https://www.coingecko.com/en/api/pricing",
   },
-  { env: "RESEND_API_KEY", name: "Resend", purpose: "Email pengingat", url: "https://resend.com/signup" },
+  {
+    env: "OPENALEX_API_KEY",
+    name: "OpenAlex (opsional)",
+    purpose: "Menaikkan anggaran pencarian jurnal dari US$0,01 ke US$1 per hari",
+    url: "https://openalex.org/settings/api",
+  },
 ];
 
 export default async function SettingsPage() {
@@ -151,6 +157,8 @@ export default async function SettingsPage() {
           </Card>
         </div>
       </div>
+
+      <QuotaPanel />
     </div>
   );
 }
