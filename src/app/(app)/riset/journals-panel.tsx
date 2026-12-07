@@ -41,7 +41,17 @@ type TriState = "unknown" | "true" | "false";
 const tri = (v: boolean | null | undefined): TriState => (v === true ? "true" : v === false ? "false" : "unknown");
 const fromTri = (v: TriState): boolean | null => (v === "true" ? true : v === "false" ? false : null);
 
-function JournalDialog({ journal, open, onOpenChange }: { journal: Journal | null; open: boolean; onOpenChange: (o: boolean) => void }) {
+function JournalDialog({
+  journal,
+  open,
+  onOpenChange,
+  onSaved,
+}: {
+  journal: Journal | null;
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  onSaved: () => void;
+}) {
   const router = useRouter();
   const [pending, startTransition] = React.useTransition();
   const [form, setForm] = React.useState({
@@ -72,6 +82,7 @@ function JournalDialog({ journal, open, onOpenChange }: { journal: Journal | nul
       if (!res.ok) return void toast.error(res.error);
       toast.success(journal ? "Jurnal diperbarui" : "Jurnal ditambahkan");
       onOpenChange(false);
+      onSaved();
       router.refresh();
     });
   };
@@ -288,8 +299,8 @@ export function JournalsPanel({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
-        <Card>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <Card className="min-w-0">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Database className="size-4" /> Database jurnal
@@ -488,7 +499,15 @@ export function JournalsPanel({
       </div>
 
       {dialog.open && (
-        <JournalDialog key={dialog.key} journal={dialog.journal} open={dialog.open} onOpenChange={(o) => setDialog((d) => ({ ...d, open: o }))} />
+        <JournalDialog
+          key={dialog.key}
+          journal={dialog.journal}
+          open={dialog.open}
+          onOpenChange={(o) => setDialog((d) => ({ ...d, open: o }))}
+          onSaved={() => {
+            if (query.trim().length >= 2) void runSearch(query.trim());
+          }}
+        />
       )}
     </div>
   );
