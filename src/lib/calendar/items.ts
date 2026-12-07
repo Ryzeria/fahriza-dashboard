@@ -175,7 +175,7 @@ export function buildCalendarItems(
       color: a.course_color ?? "#0ea5e9",
       draggable: true,
       recurring: false,
-      href: "/akademik",
+      href: `/akademik?view=tugas&assignment=${a.id}`,
       done: a.status === "submitted" || a.status === "graded",
     });
   }
