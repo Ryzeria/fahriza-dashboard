@@ -161,7 +161,7 @@ export function EventDialog({
                     value={form.start_time}
                     onChange={(e) => set("start_time", e.target.value)}
                     aria-label="Jam mulai"
-                    className="w-28"
+                    className="w-32 shrink-0"
                   />
                 )}
               </div>
@@ -183,7 +183,7 @@ export function EventDialog({
                     value={form.end_time}
                     onChange={(e) => set("end_time", e.target.value)}
                     aria-label="Jam selesai"
-                    className="w-28"
+                    className="w-32 shrink-0"
                   />
                 )}
               </div>
