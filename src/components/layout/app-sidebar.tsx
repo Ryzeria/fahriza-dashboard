@@ -12,7 +12,7 @@ export function SidebarNav({ collapsed = false, onNavigate }: { collapsed?: bool
   const pathname = usePathname();
 
   return (
-    <nav className="flex flex-col gap-5" aria-label="Navigasi utama">
+    <nav className="flex flex-col gap-4" aria-label="Navigasi utama">
       {NAV_GROUPS.map((group) => (
         <div key={group.label} className="flex flex-col gap-0.5">
           {!collapsed && (
@@ -29,7 +29,7 @@ export function SidebarNav({ collapsed = false, onNavigate }: { collapsed?: bool
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group relative flex h-9 items-center gap-3 rounded-lg px-3 text-sm font-medium text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                  "group relative flex h-[34px] items-center gap-3 rounded-lg px-3 text-sm font-medium text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
                   active && "bg-sidebar-accent text-sidebar-accent-foreground",
                   collapsed && "justify-center px-0",
                 )}
@@ -74,7 +74,7 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
       <div className={cn("flex h-16 items-center gap-2 px-4", collapsed && "justify-center px-0")}>
         <Logo compact={collapsed} />
       </div>
-      <div className="flex-1 overflow-y-auto px-3 pt-2 pb-4">
+      <div className="scrollbar-thin flex-1 overflow-y-auto px-3 pt-2 pb-4">
         <SidebarNav collapsed={collapsed} />
       </div>
       <div className={cn("border-t border-sidebar-border p-3", collapsed && "flex justify-center")}>

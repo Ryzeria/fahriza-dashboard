@@ -113,7 +113,14 @@ export function TimelineView({
       <div className="flex">
         {/* Kolom nama */}
         <div className="w-40 shrink-0 border-r sm:w-56">
-          <div className="flex h-14 items-end border-b px-3 pb-2 text-xs font-medium text-muted-foreground">Nama</div>
+          <div className="flex h-14 flex-col justify-end border-b px-3 pb-2">
+            <span className="text-[11px] font-semibold text-foreground">
+              {formatDate(timeline.rangeStart, { month: "short", year: "numeric" })}
+              {timeline.rangeStart.slice(0, 7) !== timeline.rangeEnd.slice(0, 7) &&
+                ` - ${formatDate(timeline.rangeEnd, { month: "short", year: "numeric" })}`}
+            </span>
+            <span className="text-xs text-muted-foreground">Nama</span>
+          </div>
           {rows.map((r) => (
             <button
               key={`${r.kind}-${r.id}`}
@@ -142,7 +149,7 @@ export function TimelineView({
             <div className="flex h-14 border-b">
               {timeline.days.map((d, i) => {
                 const dow = dayOfWeek(d);
-                const firstOfMonth = d.endsWith("-01") || i === 0;
+                const firstOfMonth = d.endsWith("-01") && i > 0;
                 return (
                   <div
                     key={d}

@@ -17,6 +17,8 @@ test("Tenggat WIB dikonversi ke UTC dan kembali", () => {
 test("Format durasi dan jam", () => {
   assert.equal(formatDuration(5400), "1j 30m");
   assert.equal(formatDuration(1500), "25m");
+  assert.equal(formatDuration(0), "0m");
+  assert.equal(formatDuration(43), "43d");
   assert.equal(formatClock(65), "01:05");
   assert.equal(formatClock(3725), "1:02:05");
 });

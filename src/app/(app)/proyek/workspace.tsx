@@ -192,8 +192,8 @@ export function ProjectsWorkspace({
         }
       />
 
-      <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
-        <aside className="flex min-w-0 flex-col gap-4">
+      <div className="grid gap-6 lg:grid-cols-[260px_1fr] lg:grid-rows-[auto_1fr] lg:items-start">
+        <aside className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
           <ProjectList
             projects={projects}
             tasks={optimisticTasks}
@@ -202,17 +202,9 @@ export function ProjectsWorkspace({
             onEdit={(p) => setProjectDialog({ key: Date.now(), project: p })}
             onCreate={() => setProjectDialog({ key: Date.now(), project: null })}
           />
-          <FocusTimer
-            today={today}
-            tasks={optimisticTasks}
-            entries={entries}
-            pomodoro={pomodoro}
-            requestedTaskId={timerTaskId}
-            onRequestHandled={() => setTimerTaskId(null)}
-          />
         </aside>
 
-        <section className="flex min-w-0 flex-col gap-4">
+        <section className="flex min-w-0 flex-col gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           {selectedProject && (
             <div className="flex animate-fade-in items-start gap-3 rounded-2xl border bg-card p-4 shadow-card">
               <span className="mt-1 size-3 shrink-0 rounded-full" style={{ backgroundColor: selectedProject.color }} />
@@ -251,7 +243,7 @@ export function ProjectsWorkspace({
 
               {view !== "stats" && (
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="relative min-w-0 flex-1 sm:w-56 sm:flex-none">
+                  <div className="relative min-w-0 basis-full sm:basis-auto sm:w-56 sm:flex-none">
                     <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
                       value={search}
@@ -373,6 +365,17 @@ export function ProjectsWorkspace({
             </TabsContent>
           </Tabs>
         </section>
+
+        <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+          <FocusTimer
+            today={today}
+            tasks={optimisticTasks}
+            entries={entries}
+            pomodoro={pomodoro}
+            requestedTaskId={timerTaskId}
+            onRequestHandled={() => setTimerTaskId(null)}
+          />
+        </div>
       </div>
 
       {taskDialog && (
