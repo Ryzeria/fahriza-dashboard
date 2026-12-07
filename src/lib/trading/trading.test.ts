@@ -128,3 +128,23 @@ test("Parser chart Yahoo: tanggal WIB, nilai null dilewati, kuotasi dari meta", 
   assert.equal(parsed?.quote?.prevClose, 9050);
   assert.equal(parseYahooChart({ chart: { result: [] } }), null);
 });
+
+test("Parser chart Yahoo menambah bar hari berjalan dari meta bila belum ada", () => {
+  const fri = Date.UTC(2026, 11, 4, 2, 0) / 1000;
+  const mon = Date.UTC(2026, 11, 7, 9, 14) / 1000;
+  const p = parseYahooChart({
+    chart: {
+      result: [
+        {
+          meta: { regularMarketPrice: 6050, regularMarketTime: mon, regularMarketDayHigh: 6125, regularMarketDayLow: 6000, regularMarketVolume: 5 },
+          timestamp: [fri - 86400, fri],
+          indicators: { quote: [{ open: [6175, 5975], high: [6200, 6100], low: [5925, 5950], close: [5950, 6100], volume: [1, 2] }] },
+        },
+      ],
+    },
+  });
+  assert.equal(p?.bars.length, 3);
+  assert.deepEqual(p?.bars.at(-1), { date: "2026-12-07", open: 6100, high: 6125, low: 6000, close: 6050, volume: 5 });
+  assert.equal(p?.quote?.prevClose, 6100);
+  assert.ok((p?.quote?.changePct ?? 0) < 0);
+});

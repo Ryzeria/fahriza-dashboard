@@ -25,7 +25,16 @@ const isoDate = (sec: number) => new Date(sec * 1000).toISOString().slice(0, 10)
 export type YahooChart = {
   chart?: {
     result?: {
-      meta?: { regularMarketPrice?: number; chartPreviousClose?: number; previousClose?: number; currency?: string; regularMarketTime?: number };
+      meta?: {
+        regularMarketPrice?: number;
+        chartPreviousClose?: number;
+        previousClose?: number;
+        currency?: string;
+        regularMarketTime?: number;
+        regularMarketDayHigh?: number;
+        regularMarketDayLow?: number;
+        regularMarketVolume?: number;
+      };
       timestamp?: number[];
       indicators?: { quote?: { open?: (number | null)[]; high?: (number | null)[]; low?: (number | null)[]; close?: (number | null)[]; volume?: (number | null)[] }[] };
     }[];
@@ -51,9 +60,28 @@ export function parseYahooChart(data: YahooChart | null): ChartData | null {
       volume: q.volume?.[i] ?? null,
     });
   });
-  const dedup = [...new Map(bars.map((b) => [b.date, b])).values()];
+  const dedup = [...new Map(bars.map((b) => [b.date, b])).values()].sort((a, b) => a.date.localeCompare(b.date));
   const m = r.meta ?? {};
   const price = m.regularMarketPrice ?? dedup.at(-1)?.close;
+  // Bar hari berjalan kadang belum ada di deret harian; tambahkan dari meta agar harga terbaru ikut dihitung.
+  if (price && m.regularMarketTime) {
+    const today = isoDate(m.regularMarketTime + 7 * 3600);
+    const lastBar = dedup.at(-1);
+    if (lastBar && today > lastBar.date) {
+      dedup.push({
+        date: today,
+        open: lastBar.close,
+        high: Math.max(m.regularMarketDayHigh ?? price, price),
+        low: Math.min(m.regularMarketDayLow ?? price, price),
+        close: price,
+        volume: m.regularMarketVolume ?? null,
+      });
+    } else if (lastBar && today === lastBar.date) {
+      lastBar.close = price;
+      lastBar.high = Math.max(lastBar.high, price);
+      lastBar.low = Math.min(lastBar.low, price);
+    }
+  }
   const prev = dedup.length >= 2 ? dedup.at(-2)!.close : (m.chartPreviousClose ?? null);
   return {
     bars: dedup,
