@@ -13,8 +13,9 @@ Dokumen ini mencatat modul yang sudah selesai dan langkah berikutnya, sehingga p
 | 3 | Target jangka panjang (progres otomatis) | Selesai | Ya |
 | 4 | Lapisan API (kuota, cache, panel kuota) | Selesai | Ya |
 | 4 | Research tracker | Selesai | Ya |
-| 5 | Akademik S2, Diet & olahraga | Berikutnya | |
-| 6 | Trading | Belum | |
+| 5 | Akademik S2 (jadwal, tugas, nilai, IPS/IPK skala ITS) | Selesai | Ya |
+| 5 | Diet & olahraga (USDA, Open Food Facts, BMR/TDEE, MET, berat) | Selesai | Ya |
+| 6 | Trading | Berikutnya | |
 | 7 | Keuangan pribadi | Belum | |
 | 8 | Jurnal harian, daftar bacaan, pengingat, statistik gabungan, ekspor/impor CSV, backup | Belum | |
 | 9 | Audit akhir | Belum | |
@@ -31,6 +32,9 @@ Semua panggilan ke penyedia data lewat `cachedCall` di `src/lib/api/client.ts` (
 
 ## Langkah berikutnya
 
-1. Akademik S2: jadwal kuliah mingguan, tugas, nilai dan IPK, terhubung ke kalender (tabel `courses`, `course_assignments`).
-2. Diet & olahraga: pencarian makanan USDA dan Open Food Facts lewat `cachedCall` (debounce, cache dulu), log makan, air, olahraga MET, berat badan dengan rata-rata 7 hari, BMI, progres target. Rumus sudah ada di `src/lib/health/calculations.ts`.
-3. Trading, keuangan, lalu modul tambahan dan audit akhir.
+1. Trading. Catatan sumber data:
+   - Crypto: harga gabungan dari CoinGecko `simple/price` (satu panggilan untuk semua koin), cadangan Binance `ticker/24hr`; candle dari Binance `klines` (data-api.binance.vision, bobot 2).
+   - Saham AS: Twelve Data `quote` dan `time_series` (1 kredit per simbol), cadangan Finnhub `quote` dan Alpha Vantage.
+   - Saham IDX: Twelve Data hanya menyediakan IDX di paket Pro, Finnhub gratis tidak punya candle, sehingga IDX butuh sumber lain (misalnya endpoint chart Yahoo Finance yang tidak resmi). Putuskan dulu sebelum dipakai.
+   - Indikator (SMA/EMA cross, RSI, MACD, Bollinger, Stochastic, ADX, volume) dihitung di `src/lib/trading/` dengan tes, lalu digabung menjadi satu skor dengan penjelasan; backtest, paper trading, jurnal trading, dan catatan "bukan nasihat keuangan".
+2. Keuangan pribadi, modul tambahan (jurnal harian, bacaan, pengingat di aplikasi, statistik gabungan, ekspor/impor CSV, backup), lalu audit akhir.
