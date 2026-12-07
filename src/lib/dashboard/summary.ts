@@ -10,6 +10,8 @@ import {
   type Sex,
 } from "@/lib/health/calculations";
 
+export { PAPER_STATUS_LABELS } from "@/lib/research/constants";
+
 export type DeadlineItem = {
   id: string;
   title: string;
@@ -29,20 +31,6 @@ export type AgendaItem = {
   color: string;
   kind: "event" | "course";
   location?: string | null;
-};
-
-export const PAPER_STATUS_LABELS: Record<string, string> = {
-  idea: "Ide / scope",
-  literature_review: "Literature review",
-  data_processing: "Data processing",
-  writing: "Writing",
-  internal_review: "Internal review",
-  submitted: "Submitted",
-  under_review: "Under review",
-  revision: "Revision",
-  accepted: "Accepted",
-  rejected: "Rejected",
-  published: "Published",
 };
 
 function toDateString(value: string): string {

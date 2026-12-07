@@ -149,7 +149,7 @@ export function HabitsClient({
         description="Bangun kebiasaan harian dan mingguan, pantau streak, heatmap setahun, dan konsistensi."
         actions={
           <>
-            {archived.length > 0 && (
+            {(archived.length > 0 || showArchived) && (
               <Button variant="outline" onClick={() => setShowArchived((v) => !v)}>
                 {showArchived ? <Repeat /> : <Archive />} {showArchived ? "Habit aktif" : `Arsip (${archived.length})`}
               </Button>
