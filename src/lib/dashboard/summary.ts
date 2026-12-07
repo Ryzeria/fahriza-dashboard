@@ -1,7 +1,14 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { addDays, dayOfWeek, endOfJakartaDay, startOfJakartaDay, todayJakarta } from "@/lib/date";
-import { ageFromBirthDate, bmrMifflinStJeor, calorieTarget, tdee, type ActivityLevel, type Sex } from "@/lib/health/calculations";
+import {
+  ageFromBirthDate,
+  bmrMifflinStJeor,
+  calorieTarget,
+  tdee,
+  type ActivityLevel,
+  type Sex,
+} from "@/lib/health/calculations";
 
 export type DeadlineItem = {
   id: string;
@@ -108,7 +115,11 @@ export async function getTodaySummary() {
       .from("courses")
       .select("id, name, start_time, end_time, room, color, start_date, end_date")
       .eq("day_of_week", dow),
-    supabase.from("habits").select("id, name, color, target_count, frequency, days_of_week").eq("archived", false).order("sort_order"),
+    supabase
+      .from("habits")
+      .select("id, name, color, target_count, frequency, days_of_week")
+      .eq("archived", false)
+      .order("sort_order"),
     supabase.from("habit_logs").select("habit_id, count").eq("log_date", today),
     supabase.from("papers").select("status"),
     supabase.from("meal_logs").select("kcal, protein_g, carbs_g, fat_g").eq("log_date", today),
@@ -117,7 +128,9 @@ export async function getTodaySummary() {
     supabase.from("body_weights").select("log_date, weight_kg").order("log_date", { ascending: false }).limit(2),
     supabase
       .from("profiles")
-      .select("full_name, sex, birth_date, height_cm, activity_level, weekly_weight_change_kg, calorie_target_override, water_target_ml, goal_weight_kg")
+      .select(
+        "full_name, sex, birth_date, height_cm, activity_level, weekly_weight_change_kg, calorie_target_override, water_target_ml, goal_weight_kg",
+      )
       .maybeSingle(),
     supabase.from("watchlist").select("id, symbol, name, asset_type").order("sort_order").limit(6),
   ]);
@@ -241,7 +254,8 @@ export async function getTodaySummary() {
       waterMl,
       waterTarget: profile?.water_target_ml ?? 2500,
       latestWeight: latestWeight ? { date: latestWeight.log_date, kg: Number(latestWeight.weight_kg) } : null,
-      weightDelta: latestWeight && previousWeight ? Number(latestWeight.weight_kg) - Number(previousWeight.weight_kg) : null,
+      weightDelta:
+        latestWeight && previousWeight ? Number(latestWeight.weight_kg) - Number(previousWeight.weight_kg) : null,
       goalWeight: profile?.goal_weight_kg ?? null,
       profileComplete: Boolean(profile?.sex && profile.birth_date && profile.height_cm),
     },

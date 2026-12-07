@@ -11,7 +11,8 @@ export default function OfflinePage() {
         </span>
         <h1 className="text-xl font-bold">Sedang offline</h1>
         <p className="text-sm text-muted-foreground">
-          Koneksi internet terputus. Data pribadimu tidak disimpan di perangkat, jadi sambungkan kembali internet lalu muat ulang halaman.
+          Koneksi internet terputus. Data pribadimu tidak disimpan di perangkat, jadi sambungkan kembali internet lalu
+          muat ulang halaman.
         </p>
       </div>
     </main>

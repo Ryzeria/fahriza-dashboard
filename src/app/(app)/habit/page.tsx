@@ -11,7 +11,13 @@ export default function HabitPage() {
       title="Habit Tracker"
       description="Kebiasaan harian atau mingguan dengan streak dan heatmap."
       stage={3}
-      features={["Habit harian dan mingguan dengan target hitungan", "Streak saat ini dan terpanjang", "Heatmap setahun", "Persentase konsistensi", "Centang cepat dari beranda"]}
+      features={[
+        "Habit harian dan mingguan dengan target hitungan",
+        "Streak saat ini dan terpanjang",
+        "Heatmap setahun",
+        "Persentase konsistensi",
+        "Centang cepat dari beranda",
+      ]}
     />
   );
 }

@@ -44,7 +44,11 @@ export async function signInWithPassword(_prev: LoginState, formData: FormData):
 export async function sendMagicLink(_prev: LoginState, formData: FormData): Promise<LoginState> {
   if (!isSupabaseConfigured()) return { error: "Supabase belum dikonfigurasi. Lihat README." };
 
-  const parsed = z.email("Format email tidak valid").safeParse(String(formData.get("email") ?? "").trim().toLowerCase());
+  const parsed = z.email("Format email tidak valid").safeParse(
+    String(formData.get("email") ?? "")
+      .trim()
+      .toLowerCase(),
+  );
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Email tidak valid" };
 
   const allowed = allowedEmail();

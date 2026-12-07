@@ -21,17 +21,41 @@ export async function GET(request: NextRequest) {
   const [tasks, projects, papers, notes, courses, reading, goals, habits] = await Promise.all([
     supabase.from("tasks").select("id, title, status").ilike("title", pattern).limit(6),
     supabase.from("projects").select("id, name, status").ilike("name", pattern).limit(4),
-    supabase.from("papers").select("id, title, journal_name").or(`title.ilike.${pattern},journal_name.ilike.${pattern},doi.ilike.${pattern}`).limit(5),
-    supabase.from("notes").select("id, title, content, kind").or(`title.ilike.${pattern},content.ilike.${pattern}`).limit(5),
+    supabase
+      .from("papers")
+      .select("id, title, journal_name")
+      .or(`title.ilike.${pattern},journal_name.ilike.${pattern},doi.ilike.${pattern}`)
+      .limit(5),
+    supabase
+      .from("notes")
+      .select("id, title, content, kind")
+      .or(`title.ilike.${pattern},content.ilike.${pattern}`)
+      .limit(5),
     supabase.from("courses").select("id, name, code").or(`name.ilike.${pattern},code.ilike.${pattern}`).limit(4),
-    supabase.from("reading_items").select("id, title, author").or(`title.ilike.${pattern},author.ilike.${pattern}`).limit(4),
+    supabase
+      .from("reading_items")
+      .select("id, title, author")
+      .or(`title.ilike.${pattern},author.ilike.${pattern}`)
+      .limit(4),
     supabase.from("goals").select("id, title").ilike("title", pattern).limit(3),
     supabase.from("habits").select("id, name").ilike("name", pattern).limit(3),
   ]);
 
   const results: Result[] = [
-    ...(tasks.data ?? []).map((t) => ({ id: t.id, type: "task", typeLabel: "Tugas", title: t.title, href: `/proyek?task=${t.id}` })),
-    ...(projects.data ?? []).map((p) => ({ id: p.id, type: "project", typeLabel: "Proyek", title: p.name, href: `/proyek?project=${p.id}` })),
+    ...(tasks.data ?? []).map((t) => ({
+      id: t.id,
+      type: "task",
+      typeLabel: "Tugas",
+      title: t.title,
+      href: `/proyek?task=${t.id}`,
+    })),
+    ...(projects.data ?? []).map((p) => ({
+      id: p.id,
+      type: "project",
+      typeLabel: "Proyek",
+      title: p.name,
+      href: `/proyek?project=${p.id}`,
+    })),
     ...(papers.data ?? []).map((p) => ({
       id: p.id,
       type: "paper",
@@ -63,8 +87,20 @@ export async function GET(request: NextRequest) {
       subtitle: r.author,
       href: `/bacaan?item=${r.id}`,
     })),
-    ...(goals.data ?? []).map((g) => ({ id: g.id, type: "goal", typeLabel: "Target", title: g.title, href: `/target?goal=${g.id}` })),
-    ...(habits.data ?? []).map((h) => ({ id: h.id, type: "habit", typeLabel: "Habit", title: h.name, href: `/habit?habit=${h.id}` })),
+    ...(goals.data ?? []).map((g) => ({
+      id: g.id,
+      type: "goal",
+      typeLabel: "Target",
+      title: g.title,
+      href: `/target?goal=${g.id}`,
+    })),
+    ...(habits.data ?? []).map((h) => ({
+      id: h.id,
+      type: "habit",
+      typeLabel: "Habit",
+      title: h.name,
+      href: `/habit?habit=${h.id}`,
+    })),
   ];
 
   return NextResponse.json({ results });

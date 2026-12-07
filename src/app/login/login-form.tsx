@@ -24,12 +24,27 @@ export function LoginForm({ next, callbackError }: { next: string; callbackError
         <input type="hidden" name="next" value={next} />
         <div className="flex flex-col gap-2">
           <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" autoComplete="email" placeholder="nama@email.com" required autoFocus />
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="nama@email.com"
+            required
+            autoFocus
+          />
         </div>
         {mode === "password" && (
           <div className="flex flex-col gap-2">
             <Label htmlFor="password">Kata sandi</Label>
-            <Input id="password" name="password" type="password" autoComplete="current-password" required minLength={6} />
+            <Input
+              id="password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              required
+              minLength={6}
+            />
           </div>
         )}
 

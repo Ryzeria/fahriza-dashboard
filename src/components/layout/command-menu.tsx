@@ -120,7 +120,11 @@ export function CommandMenuProvider({ children }: { children: React.ReactNode })
             <>
               <CommandGroup heading="Data">
                 {visibleResults.map((r) => (
-                  <CommandItem key={`${r.type}-${r.id}`} value={`${r.type}-${r.id}`} onSelect={() => run(() => router.push(r.href))}>
+                  <CommandItem
+                    key={`${r.type}-${r.id}`}
+                    value={`${r.type}-${r.id}`}
+                    onSelect={() => run(() => router.push(r.href))}
+                  >
                     <FileText />
                     <div className="flex min-w-0 flex-col">
                       <span className="truncate">{r.title}</span>
@@ -139,7 +143,9 @@ export function CommandMenuProvider({ children }: { children: React.ReactNode })
                 <CommandItem key={item.href} value={item.href} onSelect={() => run(() => router.push(item.href))}>
                   <item.icon />
                   <span>{item.title}</span>
-                  <span className="ml-auto hidden truncate text-xs text-muted-foreground sm:block">{item.description}</span>
+                  <span className="ml-auto hidden truncate text-xs text-muted-foreground sm:block">
+                    {item.description}
+                  </span>
                 </CommandItem>
               ))}
             </CommandGroup>

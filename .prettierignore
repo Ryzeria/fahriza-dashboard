@@ -1,0 +1,6 @@
+.next
+node_modules
+.verify
+src/lib/supabase/database.types.ts
+package-lock.json
+supabase

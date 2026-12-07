@@ -190,7 +190,9 @@ export default async function HomePage() {
                     style={{ backgroundColor: a.color }}
                   />
                   <p className="tabular text-xs text-muted-foreground">
-                    {a.allDay ? "Sepanjang hari" : `${formatTime(a.startAt)}${a.endAt ? ` - ${formatTime(a.endAt)}` : ""}`}
+                    {a.allDay
+                      ? "Sepanjang hari"
+                      : `${formatTime(a.startAt)}${a.endAt ? ` - ${formatTime(a.endAt)}` : ""}`}
                   </p>
                   <p className="text-sm font-medium">{a.title}</p>
                   {a.location && <p className="text-xs text-muted-foreground">{a.location}</p>}
@@ -203,7 +205,12 @@ export default async function HomePage() {
 
       <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {/* Habit */}
-        <SectionCard title="Progres habit" description="Kebiasaan yang dijadwalkan hari ini" icon={Repeat} href="/habit">
+        <SectionCard
+          title="Progres habit"
+          description="Kebiasaan yang dijadwalkan hari ini"
+          icon={Repeat}
+          href="/habit"
+        >
           {s.habits.length === 0 ? (
             <EmptyState
               compact
@@ -220,9 +227,14 @@ export default async function HomePage() {
                 {s.habits.slice(0, 5).map((h) => (
                   <li key={h.id} className="flex items-center gap-2 text-sm">
                     <CheckCircle2
-                      className={cn("size-4 shrink-0", h.done >= h.target ? "text-success" : "text-muted-foreground/40")}
+                      className={cn(
+                        "size-4 shrink-0",
+                        h.done >= h.target ? "text-success" : "text-muted-foreground/40",
+                      )}
                     />
-                    <span className={cn("truncate", h.done >= h.target && "text-muted-foreground line-through")}>{h.name}</span>
+                    <span className={cn("truncate", h.done >= h.target && "text-muted-foreground line-through")}>
+                      {h.name}
+                    </span>
                     {h.target > 1 && (
                       <span className="tabular ml-auto text-xs text-muted-foreground">
                         {h.done}/{h.target}
@@ -236,7 +248,12 @@ export default async function HomePage() {
         </SectionCard>
 
         {/* Kalori dan air */}
-        <SectionCard title="Kesehatan hari ini" description="Kalori, makro, dan air" icon={HeartPulse} href="/kesehatan">
+        <SectionCard
+          title="Kesehatan hari ini"
+          description="Kalori, makro, dan air"
+          icon={HeartPulse}
+          href="/kesehatan"
+        >
           {!s.health.profileComplete && !s.health.kcalIn ? (
             <EmptyState
               compact
@@ -307,7 +324,11 @@ export default async function HomePage() {
                 {PAPER_PIPELINE.filter((st) => s.papers.counts[st]).map((st) => (
                   <li key={st} className="flex items-center justify-between text-sm">
                     <span className="text-muted-foreground">{PAPER_STATUS_LABELS[st]}</span>
-                    <Badge variant={st === "published" || st === "accepted" ? "success" : st === "revision" ? "warning" : "soft"}>
+                    <Badge
+                      variant={
+                        st === "published" || st === "accepted" ? "success" : st === "revision" ? "warning" : "soft"
+                      }
+                    >
                       {s.papers.counts[st]}
                     </Badge>
                   </li>
@@ -319,7 +340,12 @@ export default async function HomePage() {
       </section>
 
       {/* Watchlist */}
-      <SectionCard title="Watchlist trading" description="Ringkasan aset yang dipantau" icon={CandlestickChart} href="/trading">
+      <SectionCard
+        title="Watchlist trading"
+        description="Ringkasan aset yang dipantau"
+        icon={CandlestickChart}
+        href="/trading"
+      >
         {s.watchlist.length === 0 ? (
           <EmptyState
             compact
@@ -332,7 +358,9 @@ export default async function HomePage() {
             {s.watchlist.map((w) => (
               <div key={w.id} className="rounded-xl border bg-muted/30 p-3">
                 <p className="text-sm font-semibold">{w.symbol}</p>
-                <p className="truncate text-xs text-muted-foreground">{w.name ?? (w.asset_type === "crypto" ? "Crypto" : "Saham")}</p>
+                <p className="truncate text-xs text-muted-foreground">
+                  {w.name ?? (w.asset_type === "crypto" ? "Crypto" : "Saham")}
+                </p>
               </div>
             ))}
           </div>

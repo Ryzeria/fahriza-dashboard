@@ -11,7 +11,14 @@ export default function KalenderPage() {
       title="Kalender"
       description="Agenda pribadi digabung dengan tenggat dari semua modul."
       stage={3}
-      features={["Tampilan bulan, minggu, dan hari", "Acara pribadi dengan pengulangan", "Tenggat tugas, kuliah, paper otomatis tampil", "Drag and drop untuk menjadwal ulang", "Jadwal kuliah mingguan", "Zona waktu Asia/Jakarta"]}
+      features={[
+        "Tampilan bulan, minggu, dan hari",
+        "Acara pribadi dengan pengulangan",
+        "Tenggat tugas, kuliah, paper otomatis tampil",
+        "Drag and drop untuk menjadwal ulang",
+        "Jadwal kuliah mingguan",
+        "Zona waktu Asia/Jakarta",
+      ]}
     />
   );
 }

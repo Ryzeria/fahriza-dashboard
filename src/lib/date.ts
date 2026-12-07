@@ -53,7 +53,8 @@ export function formatDate(
   options: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" },
 ): string {
   if (!value) return "-";
-  const date = typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? startOfJakartaDay(value) : new Date(value);
+  const date =
+    typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? startOfJakartaDay(value) : new Date(value);
   if (Number.isNaN(date.getTime())) return "-";
   return new Intl.DateTimeFormat(APP_LOCALE, { timeZone: APP_TIMEZONE, ...options }).format(date);
 }
@@ -82,9 +83,10 @@ export function formatLongToday(date: Date = new Date()): string {
 
 /** Jam saat ini (0-23) di Jakarta. */
 export function jakartaHour(date: Date = new Date()): number {
-  return Number(
-    new Intl.DateTimeFormat("en-GB", { timeZone: APP_TIMEZONE, hour: "2-digit", hour12: false }).format(date),
-  ) % 24;
+  return (
+    Number(new Intl.DateTimeFormat("en-GB", { timeZone: APP_TIMEZONE, hour: "2-digit", hour12: false }).format(date)) %
+    24
+  );
 }
 
 export function greeting(date: Date = new Date()): string {

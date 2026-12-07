@@ -48,7 +48,8 @@ export function ModulePlaceholder({
             ))}
           </ul>
           <p className="mt-6 flex items-center gap-2 text-xs text-muted-foreground">
-            <Hammer className="size-3.5" /> Ketik &ldquo;lanjut&rdquo; di percakapan untuk melanjutkan pembangunan modul.
+            <Hammer className="size-3.5" /> Ketik &ldquo;lanjut&rdquo; di percakapan untuk melanjutkan pembangunan
+            modul.
           </p>
         </CardContent>
       </Card>

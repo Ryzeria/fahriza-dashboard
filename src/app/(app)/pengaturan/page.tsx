@@ -9,14 +9,49 @@ import { ProfileForm } from "./profile-form";
 export const metadata: Metadata = { title: "Pengaturan" };
 
 const INTEGRATIONS: { env: string; name: string; purpose: string; url: string }[] = [
-  { env: "SUPABASE_SERVICE_ROLE_KEY", name: "Supabase service role", purpose: "Pengingat terjadwal dan backup", url: "https://supabase.com/dashboard" },
-  { env: "CRON_SECRET", name: "Cron secret", purpose: "Mengamankan pekerjaan terjadwal", url: "https://vercel.com/docs/cron-jobs/manage-cron-jobs" },
-  { env: "ELSEVIER_API_KEY", name: "Elsevier Scopus", purpose: "Cek jurnal terindeks Scopus", url: "https://dev.elsevier.com/" },
-  { env: "USDA_FDC_API_KEY", name: "USDA FoodData Central", purpose: "Pencarian data gizi", url: "https://fdc.nal.usda.gov/api-key-signup" },
-  { env: "TWELVE_DATA_API_KEY", name: "Twelve Data", purpose: "Harga saham dan IDX", url: "https://twelvedata.com/pricing" },
-  { env: "ALPHA_VANTAGE_API_KEY", name: "Alpha Vantage", purpose: "Cadangan data saham", url: "https://www.alphavantage.co/support/#api-key" },
+  {
+    env: "SUPABASE_SERVICE_ROLE_KEY",
+    name: "Supabase service role",
+    purpose: "Pengingat terjadwal dan backup",
+    url: "https://supabase.com/dashboard",
+  },
+  {
+    env: "CRON_SECRET",
+    name: "Cron secret",
+    purpose: "Mengamankan pekerjaan terjadwal",
+    url: "https://vercel.com/docs/cron-jobs/manage-cron-jobs",
+  },
+  {
+    env: "ELSEVIER_API_KEY",
+    name: "Elsevier Scopus",
+    purpose: "Cek jurnal terindeks Scopus",
+    url: "https://dev.elsevier.com/",
+  },
+  {
+    env: "USDA_FDC_API_KEY",
+    name: "USDA FoodData Central",
+    purpose: "Pencarian data gizi",
+    url: "https://fdc.nal.usda.gov/api-key-signup",
+  },
+  {
+    env: "TWELVE_DATA_API_KEY",
+    name: "Twelve Data",
+    purpose: "Harga saham dan IDX",
+    url: "https://twelvedata.com/pricing",
+  },
+  {
+    env: "ALPHA_VANTAGE_API_KEY",
+    name: "Alpha Vantage",
+    purpose: "Cadangan data saham",
+    url: "https://www.alphavantage.co/support/#api-key",
+  },
   { env: "FINNHUB_API_KEY", name: "Finnhub", purpose: "Kuotasi saham", url: "https://finnhub.io/register" },
-  { env: "COINGECKO_DEMO_API_KEY", name: "CoinGecko Demo", purpose: "Harga crypto", url: "https://www.coingecko.com/en/api/pricing" },
+  {
+    env: "COINGECKO_DEMO_API_KEY",
+    name: "CoinGecko Demo",
+    purpose: "Harga crypto",
+    url: "https://www.coingecko.com/en/api/pricing",
+  },
   { env: "RESEND_API_KEY", name: "Resend", purpose: "Email pengingat", url: "https://resend.com/signup" },
 ];
 
@@ -74,7 +109,8 @@ export default async function SettingsPage() {
             <CardHeader>
               <CardTitle>Status integrasi API</CardTitle>
               <CardDescription>
-                Kunci disimpan sebagai environment variable di Vercel dan file .env.local, tidak pernah di database publik atau repo.
+                Kunci disimpan sebagai environment variable di Vercel dan file .env.local, tidak pernah di database
+                publik atau repo.
               </CardDescription>
             </CardHeader>
             <CardContent>

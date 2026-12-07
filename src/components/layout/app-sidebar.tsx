@@ -35,7 +35,10 @@ export function SidebarNav({ collapsed = false, onNavigate }: { collapsed?: bool
                 )}
               >
                 {active && (
-                  <span className="absolute top-1.5 bottom-1.5 left-0 w-[3px] rounded-full bg-sidebar-primary" aria-hidden />
+                  <span
+                    className="absolute top-1.5 bottom-1.5 left-0 w-[3px] rounded-full bg-sidebar-primary"
+                    aria-hidden
+                  />
                 )}
                 <item.icon
                   className={cn(

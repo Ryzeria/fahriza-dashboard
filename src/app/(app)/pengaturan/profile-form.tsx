@@ -33,7 +33,17 @@ export type ProfileFormValues = {
 
 const initialState: SettingsState = {};
 
-function Field({ label, htmlFor, hint, children }: { label: string; htmlFor: string; hint?: string; children: React.ReactNode }) {
+function Field({
+  label,
+  htmlFor,
+  hint,
+  children,
+}: {
+  label: string;
+  htmlFor: string;
+  hint?: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="flex flex-col gap-2">
       <Label htmlFor={htmlFor}>{label}</Label>
@@ -68,7 +78,9 @@ export function ProfileForm({ values }: { values: ProfileFormValues }) {
       <Card>
         <CardHeader>
           <CardTitle>Profil kesehatan</CardTitle>
-          <CardDescription>Dipakai untuk menghitung BMR (Mifflin-St Jeor), TDEE, dan target kalori harian.</CardDescription>
+          <CardDescription>
+            Dipakai untuk menghitung BMR (Mifflin-St Jeor), TDEE, dan target kalori harian.
+          </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Field label="Jenis kelamin" htmlFor="sex">
@@ -86,7 +98,15 @@ export function ProfileForm({ values }: { values: ProfileFormValues }) {
             <Input id="birth_date" name="birth_date" type="date" defaultValue={values.birth_date ?? ""} />
           </Field>
           <Field label="Tinggi badan (cm)" htmlFor="height_cm">
-            <Input id="height_cm" name="height_cm" type="number" step="0.1" min={50} max={260} defaultValue={values.height_cm ?? ""} />
+            <Input
+              id="height_cm"
+              name="height_cm"
+              type="number"
+              step="0.1"
+              min={50}
+              max={260}
+              defaultValue={values.height_cm ?? ""}
+            />
           </Field>
           <Field label="Tingkat aktivitas" htmlFor="activity_level">
             <Select name="activity_level" defaultValue={values.activity_level}>
@@ -103,9 +123,19 @@ export function ProfileForm({ values }: { values: ProfileFormValues }) {
             </Select>
           </Field>
           <Field label="Berat target (kg)" htmlFor="goal_weight_kg">
-            <Input id="goal_weight_kg" name="goal_weight_kg" type="number" step="0.1" defaultValue={values.goal_weight_kg ?? ""} />
+            <Input
+              id="goal_weight_kg"
+              name="goal_weight_kg"
+              type="number"
+              step="0.1"
+              defaultValue={values.goal_weight_kg ?? ""}
+            />
           </Field>
-          <Field label="Perubahan berat per minggu (kg)" htmlFor="weekly_weight_change_kg" hint="Negatif untuk menurunkan berat, misal -0.5">
+          <Field
+            label="Perubahan berat per minggu (kg)"
+            htmlFor="weekly_weight_change_kg"
+            hint="Negatif untuk menurunkan berat, misal -0.5"
+          >
             <Input
               id="weekly_weight_change_kg"
               name="weekly_weight_change_kg"
@@ -116,7 +146,11 @@ export function ProfileForm({ values }: { values: ProfileFormValues }) {
               defaultValue={values.weekly_weight_change_kg}
             />
           </Field>
-          <Field label="Target kalori manual (opsional)" htmlFor="calorie_target_override" hint="Kosongkan agar dihitung otomatis">
+          <Field
+            label="Target kalori manual (opsional)"
+            htmlFor="calorie_target_override"
+            hint="Kosongkan agar dihitung otomatis"
+          >
             <Input
               id="calorie_target_override"
               name="calorie_target_override"
@@ -127,7 +161,15 @@ export function ProfileForm({ values }: { values: ProfileFormValues }) {
             />
           </Field>
           <Field label="Target air harian (ml)" htmlFor="water_target_ml">
-            <Input id="water_target_ml" name="water_target_ml" type="number" step="50" min={500} max={8000} defaultValue={values.water_target_ml} />
+            <Input
+              id="water_target_ml"
+              name="water_target_ml"
+              type="number"
+              step="50"
+              min={500}
+              max={8000}
+              defaultValue={values.water_target_ml}
+            />
           </Field>
         </CardContent>
       </Card>
@@ -183,10 +225,24 @@ export function ProfileForm({ values }: { values: ProfileFormValues }) {
             </Select>
           </Field>
           <Field label="Durasi fokus pomodoro (menit)" htmlFor="pomodoro_work_min">
-            <Input id="pomodoro_work_min" name="pomodoro_work_min" type="number" min={5} max={120} defaultValue={values.pomodoro_work_min} />
+            <Input
+              id="pomodoro_work_min"
+              name="pomodoro_work_min"
+              type="number"
+              min={5}
+              max={120}
+              defaultValue={values.pomodoro_work_min}
+            />
           </Field>
           <Field label="Durasi istirahat (menit)" htmlFor="pomodoro_break_min">
-            <Input id="pomodoro_break_min" name="pomodoro_break_min" type="number" min={1} max={60} defaultValue={values.pomodoro_break_min} />
+            <Input
+              id="pomodoro_break_min"
+              name="pomodoro_break_min"
+              type="number"
+              min={1}
+              max={60}
+              defaultValue={values.pomodoro_break_min}
+            />
           </Field>
         </CardContent>
       </Card>

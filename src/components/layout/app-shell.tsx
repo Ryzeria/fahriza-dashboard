@@ -4,6 +4,7 @@ import * as React from "react";
 import { Menu, Search } from "lucide-react";
 import { AppSidebar, SidebarNav } from "@/components/layout/app-sidebar";
 import { CommandMenuProvider, useCommandMenu } from "@/components/layout/command-menu";
+import { ConfirmProvider } from "@/components/layout/confirm-dialog";
 import { Logo } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { UserMenu } from "@/components/layout/user-menu";
@@ -58,47 +59,49 @@ export function AppShell({
   return (
     <TooltipProvider>
       <CommandMenuProvider>
-        <div className="flex min-h-dvh">
-          <AppSidebar collapsed={collapsed} onToggle={toggle} />
+        <ConfirmProvider>
+          <div className="flex min-h-dvh">
+            <AppSidebar collapsed={collapsed} onToggle={toggle} />
 
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetContent side="left" className="w-72 bg-sidebar p-0">
-              <SheetHeader className="h-16 justify-center px-4">
-                <SheetTitle className="sr-only">Menu navigasi</SheetTitle>
-                <SheetDescription className="sr-only">Pilih modul yang ingin dibuka</SheetDescription>
-                <Logo />
-              </SheetHeader>
-              <div className="overflow-y-auto px-3 pb-6">
-                <SidebarNav onNavigate={() => setMobileOpen(false)} />
-              </div>
-            </SheetContent>
-          </Sheet>
-
-          <div className="flex min-w-0 flex-1 flex-col">
-            <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 sm:px-6">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="lg:hidden"
-                onClick={() => setMobileOpen(true)}
-                aria-label="Buka menu"
-              >
-                <Menu className="size-5" />
-              </Button>
-              <div className="lg:hidden">
-                <Logo compact />
-              </div>
-              <div className="flex flex-1 items-center justify-end gap-1 md:justify-between md:gap-4">
-                <SearchButton />
-                <div className="flex items-center gap-1">
-                  <ThemeToggle />
-                  <UserMenu name={user.name} email={user.email} />
+            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+              <SheetContent side="left" className="w-72 bg-sidebar p-0">
+                <SheetHeader className="h-16 justify-center px-4">
+                  <SheetTitle className="sr-only">Menu navigasi</SheetTitle>
+                  <SheetDescription className="sr-only">Pilih modul yang ingin dibuka</SheetDescription>
+                  <Logo />
+                </SheetHeader>
+                <div className="overflow-y-auto px-3 pb-6">
+                  <SidebarNav onNavigate={() => setMobileOpen(false)} />
                 </div>
-              </div>
-            </header>
-            <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
+              </SheetContent>
+            </Sheet>
+
+            <div className="flex min-w-0 flex-1 flex-col">
+              <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 sm:px-6">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="lg:hidden"
+                  onClick={() => setMobileOpen(true)}
+                  aria-label="Buka menu"
+                >
+                  <Menu className="size-5" />
+                </Button>
+                <div className="lg:hidden">
+                  <Logo compact />
+                </div>
+                <div className="flex flex-1 items-center justify-end gap-1 md:justify-between md:gap-4">
+                  <SearchButton />
+                  <div className="flex items-center gap-1">
+                    <ThemeToggle />
+                    <UserMenu name={user.name} email={user.email} />
+                  </div>
+                </div>
+              </header>
+              <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
+            </div>
           </div>
-        </div>
+        </ConfirmProvider>
       </CommandMenuProvider>
     </TooltipProvider>
   );

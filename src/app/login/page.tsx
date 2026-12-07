@@ -6,7 +6,11 @@ import { isSupabaseConfigured } from "@/lib/env";
 
 export const metadata: Metadata = { title: "Masuk" };
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string; error?: string }>;
+}) {
   const { next, error } = await searchParams;
   const configured = isSupabaseConfigured();
 
@@ -39,7 +43,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
               </div>
             </div>
           ) : (
-            <LoginForm next={next ?? "/"} callbackError={error === "auth" ? "Tautan masuk tidak valid atau kedaluwarsa." : undefined} />
+            <LoginForm
+              next={next ?? "/"}
+              callbackError={error === "auth" ? "Tautan masuk tidak valid atau kedaluwarsa." : undefined}
+            />
           )}
         </div>
 

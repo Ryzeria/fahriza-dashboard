@@ -13,7 +13,11 @@ const optionalNumber = (min: number, max: number) =>
   );
 
 const profileSchema = z.object({
-  full_name: z.string().trim().max(120).transform((v) => v || null),
+  full_name: z
+    .string()
+    .trim()
+    .max(120)
+    .transform((v) => v || null),
   sex: z.preprocess((v) => (v === "" || v === undefined ? null : v), z.enum(["male", "female"]).nullable()),
   birth_date: z.preprocess((v) => (v === "" || v === undefined ? null : v), z.iso.date().nullable()),
   height_cm: optionalNumber(50, 260),

@@ -24,7 +24,12 @@ export function EmptyState({
         className,
       )}
     >
-      <span className={cn("grid place-items-center rounded-xl bg-accent text-accent-foreground", compact ? "size-9" : "size-12")}>
+      <span
+        className={cn(
+          "grid place-items-center rounded-xl bg-accent text-accent-foreground",
+          compact ? "size-9" : "size-12",
+        )}
+      >
         <Icon className={compact ? "size-[18px]" : "size-6"} />
       </span>
       <div className="flex max-w-sm flex-col gap-1">

@@ -11,7 +11,13 @@ export default function KeuanganPage() {
       title="Keuangan Pribadi"
       description="Pemasukan, pengeluaran, anggaran, dan arus kas."
       stage={7}
-      features={["Akun (tunai, bank, e-wallet)", "Kategori pemasukan dan pengeluaran", "Anggaran bulanan per kategori", "Grafik arus kas", "Impor dan ekspor CSV"]}
+      features={[
+        "Akun (tunai, bank, e-wallet)",
+        "Kategori pemasukan dan pengeluaran",
+        "Anggaran bulanan per kategori",
+        "Grafik arus kas",
+        "Impor dan ekspor CSV",
+      ]}
     />
   );
 }
