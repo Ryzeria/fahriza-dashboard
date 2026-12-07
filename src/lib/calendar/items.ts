@@ -53,7 +53,14 @@ type CourseRow = {
   start_date: string | null;
   end_date: string | null;
 };
-type AssignmentRow = { id: string; title: string; due_at: string | null; status: string; course_name: string | null; course_color: string | null };
+type AssignmentRow = {
+  id: string;
+  title: string;
+  due_at: string | null;
+  status: string;
+  course_name: string | null;
+  course_color: string | null;
+};
 type DatedRow = { id: string; title: string; date: string | null; color?: string; status?: string };
 
 const day = (iso: string) => toJakartaDateString(new Date(iso));
@@ -125,7 +132,9 @@ export function buildCalendarItems(
       if (new Date(`${d}T00:00:00Z`).getUTCDay() !== c.day_of_week) continue;
       if ((c.start_date && d < c.start_date) || (c.end_date && d > c.end_date)) continue;
       const allDay = !c.start_time;
-      const start = c.start_time ? new Date(`${d}T${c.start_time.slice(0, 5)}:00+07:00`).toISOString() : allDayRange(d).start;
+      const start = c.start_time
+        ? new Date(`${d}T${c.start_time.slice(0, 5)}:00+07:00`).toISOString()
+        : allDayRange(d).start;
       const end = c.end_time
         ? new Date(`${d}T${c.end_time.slice(0, 5)}:00+07:00`).toISOString()
         : c.start_time
