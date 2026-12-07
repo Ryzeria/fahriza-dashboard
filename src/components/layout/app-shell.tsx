@@ -77,7 +77,7 @@ export function AppShell({
             </Sheet>
 
             <div className="flex min-w-0 flex-1 flex-col">
-              <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 sm:px-6">
+              <header className="sticky top-0 z-30 flex h-16 print:hidden items-center gap-3 border-b bg-background/80 px-4 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 sm:px-6">
                 <Button
                   variant="ghost"
                   size="icon"
@@ -98,7 +98,7 @@ export function AppShell({
                   </div>
                 </div>
               </header>
-              <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
+              <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8 print:p-0">{children}</main>
             </div>
           </div>
         </ConfirmProvider>

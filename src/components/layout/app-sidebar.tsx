@@ -65,7 +65,7 @@ export function SidebarNav({ collapsed = false, onNavigate }: { collapsed?: bool
 
 export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
   return (
-    <aside
+    <aside data-sidebar=""
       className={cn(
         "sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-sidebar-border bg-sidebar transition-[width] duration-300 ease-out lg:flex",
         collapsed ? "w-[72px]" : "w-64",

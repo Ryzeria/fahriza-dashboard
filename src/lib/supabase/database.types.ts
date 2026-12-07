@@ -681,6 +681,43 @@ export type Database = {
           },
         ]
       }
+      health_checks: {
+        Row: {
+          created_at: string
+          glucose_context: string | null
+          id: string
+          kind: string
+          measured_at: string
+          notes: string | null
+          updated_at: string
+          user_id: string
+          value_mg_dl: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          glucose_context?: string | null
+          id?: string
+          kind: string
+          measured_at: string
+          notes?: string | null
+          updated_at?: string
+          user_id?: string
+          value_mg_dl: number
+        }
+        Update: {
+          created_at?: string
+          glucose_context?: string | null
+          id?: string
+          kind?: string
+          measured_at?: string
+          notes?: string | null
+          updated_at?: string
+          user_id?: string
+          value_mg_dl?: number
+        }
+        Relationships: []
+      }
       integration_keys: {
         Row: {
           api_key: string
