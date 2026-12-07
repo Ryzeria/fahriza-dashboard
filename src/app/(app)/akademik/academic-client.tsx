@@ -26,7 +26,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import { addDays, dayOfWeek, formatDate, formatTime, relativeDue, toJakartaDateString } from "@/lib/date";
-import { formatNumber } from "@/lib/format";
+import { formatDecimal, formatNumber } from "@/lib/format";
 import {
   ASSIGNMENT_KIND_LABELS,
   ASSIGNMENT_STATUSES,
@@ -202,13 +202,13 @@ export function AcademicClient({
             />
             <StatTile
               label={semester === "all" ? "IPS terakhir" : "IPS"}
-              value={currentSem?.gpa != null ? formatNumber(currentSem.gpa, 2) : (summary.semesters.at(-1)?.gpa?.toFixed(2) ?? "-")}
+              value={formatDecimal(currentSem ? currentSem.gpa : (summary.semesters.at(-1)?.gpa ?? null))}
               hint={currentSem ? `${currentSem.credits} SKS bernilai` : "Dari nilai huruf"}
               icon={Sigma}
             />
             <StatTile
               label="IPK"
-              value={summary.cumulative.gpa != null ? formatNumber(summary.cumulative.gpa, 2) : "-"}
+              value={formatDecimal(summary.cumulative.gpa)}
               hint={`${summary.cumulative.credits} SKS bernilai`}
               icon={Trophy}
               tone="success"
@@ -469,14 +469,14 @@ export function AcademicClient({
                           <td className="py-2">{s.semester}</td>
                           <td className="tabular py-2 text-right">{s.courses}</td>
                           <td className="tabular py-2 text-right">{s.credits}</td>
-                          <td className="tabular py-2 text-right font-medium">{s.gpa != null ? formatNumber(s.gpa, 2) : "-"}</td>
+                          <td className="tabular py-2 text-right font-medium">{formatDecimal(s.gpa)}</td>
                         </tr>
                       ))}
                       <tr className="font-semibold">
                         <td className="pt-3">IPK</td>
                         <td />
                         <td className="tabular pt-3 text-right">{summary.cumulative.credits}</td>
-                        <td className="tabular pt-3 text-right">{summary.cumulative.gpa != null ? formatNumber(summary.cumulative.gpa, 2) : "-"}</td>
+                        <td className="tabular pt-3 text-right">{formatDecimal(summary.cumulative.gpa)}</td>
                       </tr>
                     </tbody>
                   </table>

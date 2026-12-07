@@ -36,3 +36,9 @@ export function formatDateTime(value: string | Date | null | undefined): string 
     minute: "2-digit",
   }).format(date);
 }
+
+/** Angka dengan jumlah desimal tetap, misalnya IPK "3,50". */
+export function formatDecimal(value: number | null | undefined, digits = 2): string {
+  if (value === null || value === undefined || Number.isNaN(value)) return "-";
+  return new Intl.NumberFormat(APP_LOCALE, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+}
